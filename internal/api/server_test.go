@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -41,6 +42,13 @@ func (s *inMemStore) Query(f storage.QueryFilter) ([]model.LogEntry, error) {
 		}
 		if !f.EndTime.IsZero() && e.Timestamp.After(f.EndTime) {
 			continue
+		}
+		if f.Query != "" {
+			q := strings.ToLower(f.Query)
+			if !strings.Contains(strings.ToLower(e.Message), q) &&
+				!strings.Contains(strings.ToLower(e.Raw), q) {
+				continue
+			}
 		}
 		out = append(out, e)
 	}
@@ -291,6 +299,29 @@ func TestQuery_EmptyResult(t *testing.T) {
 	}
 	if entries == nil && len(entries) != 0 {
 		t.Fatal("query empty: expected empty slice")
+	}
+}
+
+func TestQuery_TextSearch(t *testing.T) {
+	h, _ := newTestHandler()
+	seedStore(t, h) // "req 1" INFO, "req 2" WARN, "crash" ERROR
+
+	entries, code := queryResp(t, h, "/api/v1/query?q=req")
+	if code != http.StatusOK {
+		t.Fatalf("text search: want 200, got %d", code)
+	}
+	if len(entries) != 2 {
+		t.Fatalf("text search q=req: want 2, got %d", len(entries))
+	}
+
+	entries, _ = queryResp(t, h, "/api/v1/query?q=CRASH")
+	if len(entries) != 1 {
+		t.Fatalf("text search q=CRASH (case-insensitive): want 1, got %d", len(entries))
+	}
+
+	entries, _ = queryResp(t, h, "/api/v1/query?q=nada_aqui")
+	if len(entries) != 0 {
+		t.Fatalf("text search q=nada_aqui: want 0, got %d", len(entries))
 	}
 }
 

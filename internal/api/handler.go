@@ -105,6 +105,7 @@ func (h *handler) queryLogs(w http.ResponseWriter, r *http.Request) {
 	filter := storage.QueryFilter{
 		ServiceName: q.Get("service"),
 		Level:       q.Get("level"),
+		Query:       q.Get("q"),
 	}
 
 	if v := q.Get("limit"); v != "" {
