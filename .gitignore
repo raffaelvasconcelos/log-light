@@ -1,0 +1,26 @@
+# Binários compilados
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Arquivos de log
+*.log
+
+# Pasta de dados (armazenamento local de chunks)
+data/
+
+# Dependências vendorizadas
+vendor/
+
+# Configuração local do Claude Code
+.claude/settings.local.json
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

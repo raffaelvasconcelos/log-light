@@ -1,0 +1,56 @@
+server:
+  address: "0.0.0.0"
+  port: 8080
+
+storage:
+  path: "./data"
+  # Flush in-memory buffer to disk after this many entries per stream.
+  chunk_max_entries: 1000
+  # Flush in-memory buffer to disk after this many seconds (whichever comes first).
+  flush_interval_seconds: 30
+  # Soft RAM ceiling — tune chunk_max_entries to stay below this.
+  max_memory_mb: 50
+
+# ──────────────────────────────────────────────
+# File tailers — uncomment and adapt as needed
+# ──────────────────────────────────────────────
+tailers: []
+
+# ── Nginx ─────────────────────────────────────
+#  - path: "/var/log/nginx/access.log"
+#    service_name: "nginx"
+#    format: "plain"
+#    labels:
+#      env: "local"
+#      type: "access"
+#
+#  - path: "/var/log/nginx/error.log"
+#    service_name: "nginx"
+#    format: "plain"
+#    labels:
+#      env: "local"
+#      type: "error"
+
+# ── Docker containers (json-file log driver) ──
+#  - path: "C:/ProgramData/Docker/containers/<ID>/<ID>-json.log"
+#    service_name: "my-service"
+#    format: "json"
+#    labels:
+#      env: "local"
+
+# ── Ngrok ─────────────────────────────────────
+#  - path: "/tmp/ngrok.log"
+#    service_name: "ngrok"
+#    format: "json"
+
+# ── OpenClaw / custom app ─────────────────────
+#  - path: "C:/apps/openclaw/logs/app.log"
+#    service_name: "openclaw"
+#    format: "plain"
+#    labels:
+#      component: "api"
+
+# ── Prometheus ────────────────────────────────
+#  - path: "/var/log/prometheus/prometheus.log"
+#    service_name: "prometheus"
+#    format: "plain"
