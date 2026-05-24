@@ -20,4 +20,5 @@ type QueryFilter struct {
 	StartTime   time.Time
 	EndTime     time.Time
 	Limit       int
+	Query       string // substring case-insensitive em Message e Raw
 }

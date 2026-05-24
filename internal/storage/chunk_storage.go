@@ -328,6 +328,13 @@ func matchesFilter(e model.LogEntry, f QueryFilter) bool {
 	if !f.EndTime.IsZero() && e.Timestamp.After(f.EndTime) {
 		return false
 	}
+	if f.Query != "" {
+		q := strings.ToLower(f.Query)
+		if !strings.Contains(strings.ToLower(e.Message), q) &&
+			!strings.Contains(strings.ToLower(e.Raw), q) {
+			return false
+		}
+	}
 	return true
 }
 
