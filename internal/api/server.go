@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"fmt"
+	"io/fs"
 	"log"
 	"net/http"
 	"time"
@@ -23,6 +24,12 @@ func NewServer(cfg config.ServerConfig, store storage.Storage) *Server {
 	mux.HandleFunc("/api/v1/health", h.health)
 	mux.HandleFunc("/api/v1/logs", h.ingestLogs)
 	mux.HandleFunc("/api/v1/query", h.queryLogs)
+
+	sub, err := fs.Sub(webFS, "web")
+	if err != nil {
+		panic("web embed: " + err.Error())
+	}
+	mux.Handle("/", http.FileServer(http.FS(sub)))
 
 	addr := fmt.Sprintf("%s:%d", cfg.Address, cfg.Port)
 	log.Printf("server: listening on %s", addr)

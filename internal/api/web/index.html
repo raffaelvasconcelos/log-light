@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>log-light</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">log-light</span>
+    </div>
+    <div class="controls">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.242 1.156a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z"/>
+        </svg>
+        <input id="search-input" class="search-input" type="text"
+               placeholder="buscar nos logs…" autocomplete="off" spellcheck="false">
+      </div>
+      <select id="range-select" class="sel" title="Intervalo de tempo">
+        <option value="15m">15 min</option>
+        <option value="1h" selected>1 hora</option>
+        <option value="24h">24 horas</option>
+      </select>
+      <div class="refresh-group">
+        <button id="btn-play" class="btn-play" title="Play/Pause auto-refresh">▶</button>
+        <select id="refresh-select" class="sel sel-sm" title="Intervalo de atualização">
+          <option value="0">off</option>
+          <option value="2">2s</option>
+          <option value="5">5s</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <div class="filter-group">
+      <span class="filter-label">Service</span>
+      <div class="facets" id="facets-service">
+        <button class="facet active" data-value="">Todos</button>
+        <button class="facet" data-value="nginx">Nginx</button>
+        <button class="facet" data-value="docker">Docker</button>
+        <button class="facet" data-value="prometheus">Prometheus</button>
+        <button class="facet" data-value="ngrok">Ngrok</button>
+        <button class="facet" data-value="openclaw">OpenClaw</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Level</span>
+      <div class="facets" id="facets-level">
+        <button class="facet active" data-value="">Todos</button>
+        <button class="facet facet-info"  data-value="INFO">INFO</button>
+        <button class="facet facet-warn"  data-value="WARN">WARN</button>
+        <button class="facet facet-error" data-value="ERROR">ERROR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="histo-wrap">
+    <svg id="histogram" class="histo" viewBox="0 0 1000 48" preserveAspectRatio="none"></svg>
+    <div id="histo-labels" class="histo-labels"></div>
+  </div>
+
+  <main id="log-list" class="log-list"></main>
+
+  <div id="wrap-load-more" class="wrap-load-more" style="display:none">
+    <button id="btn-load-more" class="btn-load-more">─── carregar 100 anteriores ───</button>
+  </div>
+
+  <footer id="status-bar" class="status-bar">pronto</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
